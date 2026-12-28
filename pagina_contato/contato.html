@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTATO </title>
+    <link rel="stylesheet" href="contato.css">
+</head>
+<body>
+
+
+    <!-- Overlay da transição de ondas -->
+<div class="wave-transition" id="waveTransition" aria-hidden="true">
+    <div class="wave-layer wave-1">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,64 C240,120 480,0 720,64 C960,128 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+    <div class="wave-layer wave-2">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,48 C300,110 600,0 900,56 C1150,104 1320,24 1440,48 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+    <div class="wave-layer wave-3">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,72 C280,10 560,120 840,56 C1120,0 1300,90 1440,48 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+    <div class="wave-layer wave-4">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,56 C320,120 640,10 960,64 C1200,104 1350,30 1440,56 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+</div>
+
+
+    
+    <ul class="menu">
+        <li><a href="../pagina_inicio/index.html">INÍCIO</a></li>
+        <li><a href="../pagina_sobre_mim/sobremim.html">SOBRE MIM</a></li>
+        <li><a href="../pagina_trajetoria/trajetoria.html">TRAJETÓRIA</a></li>
+        <li><a href="../pagina_capitacoes_habilidades/capacitacoeshabilidades.html">CAPACITAÇÕES/HABILIDADES</a></li>
+        <li><a href="../pagina_desenvolvimento-criativo/desenvolvimentocriativo.html"> DESENVOLVIMENTOS CRIATIVOS </a></li>
+        <li><a class="active" href="../pagina_contato/contato.html">CONTATO</a></li>
+    </ul>
+
+
+    <div class="meiosdecomunicao">
+        <a class="gmail"
+            href="https://mail.google.com/mail/?view=cm&fs=1&to=gabrielhenriquelaboral@gmail.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Enviar e-mail pelo Gmail">
+            <img src="imagens/gmailicone.png" alt="Ícone do Gmail">
+        </a>
+
+
+        <a class="linkedin" href="https://www.linkedin.com/in/gabriel-henrique-aa9191409/" target="_blank" rel="noopener noreferrer" aria-label="Abrir perfil no LinkedIn">
+            <img src="imagens/linkedicone.png" alt="Ícone do LinkedIn">
+        </a>
+    </div>
+
+
+
+    <div class="fundo-nomes">
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+        <span class="linha-nome">GABRIEL HENRIQUE</span>
+    </div> 
+
+
+   
+
+    <script>
+
+        window.addEventListener("load", () => {
+            const midiaBackground = document.querySelector(".midia_background");
+            if (!midiaBackground) return;
+
+            const video = document.createElement("video");
+            video.src = "video_de_fundo.mp4";
+            video.autoplay = true;
+            video.muted = true;
+            video.playsInline = true;
+            video.loop = true;
+            video.preload = "auto";
+            video.style.opacity = "0";
+
+            video.addEventListener("canplaythrough", () => {
+                video.style.opacity = "1";
+                // Tenta garantir a reprodução caso o navegador bloqueie autoplay
+                video.play().catch(() => {});
+            }, { once: true });
+
+            midiaBackground.appendChild(video);
+        });
+
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+    const wave = document.getElementById("waveTransition");
+    if (!wave) return;
+
+    // 1. Se a página veio de uma transição interna, começa coberta e desce as ondas
+    if (sessionStorage.getItem("waveTransitionActive") === "true") {
+        sessionStorage.removeItem("waveTransitionActive");
+        wave.classList.add("is-covered");
+
+        // Força o navegador a renderizar o estado coberto antes de animar a saída
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                wave.classList.remove("is-covered");
+                wave.classList.add("is-leaving");
+            });
+        });
+
+        // Limpa a classe ao final
+        setTimeout(() => {
+            wave.classList.remove("is-leaving");
+        }, 1100);
+    }
+
+    // 2. Intercepta cliques nos links do menu (e outros links internos)
+    document.querySelectorAll("a[href]").forEach(link => {
+        link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+
+            // Ignora âncoras (#), links externos, e-mail, telefone ou novas abas
+            if (
+                !href ||
+                href.startsWith("#") ||
+                href.startsWith("mailto:") ||
+                href.startsWith("tel:") ||
+                href.startsWith("http") ||
+                link.target === "_blank"
+            ) {
+                return;
+            }
+
+            e.preventDefault();
+            sessionStorage.setItem("waveTransitionActive", "true");
+            wave.classList.remove("is-leaving");
+            wave.classList.add("is-entering");
+
+            // Tempo para todas as ondas subirem e cobrirem a tela antes de trocar de página
+            setTimeout(() => {
+                window.location.href = href;
+            }, 980);
+        });
+    });
+});
+
+    </script>   
+</body>
+</html>

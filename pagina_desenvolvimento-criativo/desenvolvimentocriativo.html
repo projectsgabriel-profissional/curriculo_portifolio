@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESENVOLVIMENTO CRIATIVO</title>
+    <link rel="stylesheet" href="desenvolvimentocriativo.css">
+</head> 
+<body>
+
+    <!-- Fundo opcional controlado via JS -->
+    <div class="midia_background" aria-hidden="true"></div>
+
+    <!-- Overlay da transição de ondas -->
+    <div class="wave-transition" id="waveTransition" aria-hidden="true">
+        <div class="wave-layer wave-1">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64 C240,120 480,0 720,64 C960,128 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="wave-layer wave-2">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,48 C300,110 600,0 900,56 C1150,104 1320,24 1440,48 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="wave-layer wave-3">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,72 C280,10 560,120 840,56 C1120,0 1300,90 1440,48 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="wave-layer wave-4">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,56 C320,120 640,10 960,64 C1200,104 1350,30 1440,56 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <ul class="menu">
+        <li><a href="../pagina_inicio/index.html">INÍCIO</a></li>
+        <li><a href="../pagina_sobre_mim/sobremim.html">SOBRE MIM</a></li>
+        <li><a href="../pagina_trajetoria/trajetoria.html">TRAJETÓRIA</a></li>
+        <li><a href="../pagina_capitacoes_habilidades/capacitacoeshabilidades.html">CAPACITAÇÕES/HABILIDADES</a></li>
+        <li><a class="active" href="../pagina_desenvolvimento-criativo/desenvolvimentocriativo.html">DESENVOLVIMENTOS CRIATIVOS</a></li>
+        <li><a href="../pagina_contato/contato.html">CONTATO</a></li>
+    </ul>
+
+    <!-- CARROSSEL CENTRAL DE CARDS-BOTÃO -->
+    <main class="secao-criativa">
+        <div class="carrossel-criativo" id="carrosselCriativo" aria-label="Carrossel de desenvolvimentos criativos">
+            <div class="trilha-cards" id="trilhaCards"></div>
+        </div>
+    </main>
+
+    <!-- MODAL DE DETALHES -->
+    <div class="modal-criativo" id="modalCriativo" aria-hidden="true">
+        <div class="modal-painel" role="dialog" aria-modal="true" aria-labelledby="modalCriativoTitulo">
+            <button type="button" class="modal-fechar" id="modalCriativoFechar" aria-label="Fechar janela">&times;</button>
+
+                      <div class="modal-midia-wrap">
+                <div class="modal-midia" id="modalCriativoMidia"></div>
+
+                <button type="button" class="carrossel-midia-nav prev" id="midiaPrev" aria-label="Mídia anterior">&#8249;</button>
+                <button type="button" class="carrossel-midia-nav next" id="midiaNext" aria-label="Próxima mídia">&#8250;</button>
+                <span class="carrossel-midia-contador" id="midiaContador">1 / 1</span>
+
+                <button type="button" class="btn-expandir-midia" id="btnExpandirMidia" aria-label="Expandir mídia">
+                    ⛶ Expandir mídia
+                </button>
+            </div>
+            <div class="modal-midia-thumbs" id="modalMidiaThumbs" hidden></div>
+
+
+            <div class="modal-info">
+                <span class="modal-tag" id="modalCriativoTag"></span>
+                <h2 id="modalCriativoTitulo"></h2>
+                <p id="modalCriativoResumo"></p>
+                <div id="modalCriativoDetalhes"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX / TELA QUASE CHEIA PARA FOTO OU VÍDEO -->
+        <div class="lightbox-midia" id="lightboxMidia" aria-hidden="true">
+        <button type="button" class="lightbox-fechar" id="lightboxFechar" aria-label="Fechar tela cheia">&times;</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Mídia anterior">&#8249;</button>
+        <div class="lightbox-conteudo" id="lightboxConteudo"></div>
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Próxima mídia">&#8250;</button>
+    </div>
+
+
+        <script>
+        /* =====================================================================
+           ÚNICA VIA PARA ADICIONAR/ALTERAR CARDS, FOTOS, VÍDEOS, PDF E SLIDES
+           tipo: "imagem" | "video" | "pdf" | "apresentacao"
+           emProducao: true (opcional) -> força o aviso "Em fase de produção"
+           ===================================================================== */
+        const PROJETOS_CRIATIVOS = [
+            {
+                id: "proj-1",
+                emProducao: true
+                /*titulo: "Identidade Visual & Direção",
+                tag: "Projeto Criativo",
+                resumo: "Conceito visual, paleta e composição autoral.",
+                detalhes: "Desenvolvimento de peças gráficas, enquadramento fotográfico e consistência estética para portfólio.",
+                cardFoto: "imagens/meninocroche.jpeg",
+                cardFotoAlt: "Foto de Gabriel Henrique em projeto criativo",
+                midias: [
+                    {
+                        tipo: "imagem",
+                        src: "imagens/meninocroche.jpeg",
+                        titulo: "Foto Principal",
+                        alt: "Foto de Gabriel Henrique em alta resolução"
+                    },
+                    {
+                        tipo: "video",
+                        src: "assets/historia.mp4",
+                        poster: "imagens/meninocroche.jpeg",
+                        titulo: "Bastidores"
+                    },
+                    {
+                        tipo: "pdf",
+                        src: "midias/briefing.pdf",
+                        titulo: "Briefing PDF",
+                        paginas: [] // Opcional: ["midias/briefing-p1.png", "midias/briefing-p2.png"]
+                    },
+                    {
+                        tipo: "apresentacao",
+                        titulo: "Deck do Projeto",
+                        slides: [], // Opcional: ["midias/slide-1.png", "midias/slide-2.png"]
+                        embedUrl: "" // Opcional (http/https): URL /embed
+                    }
+                ]*/
+            },
+            {
+                id: "proj-2",
+                emProducao: true
+            },
+            {
+                id: "proj-3",
+                emProducao: true
+            },
+            {
+                id: "proj-4",
+                emProducao: true
+            }
+        ];
+
+        // Fundo em vídeo opcional (só cria se existir .midia_background)
+        window.addEventListener("load", () => {
+            const midiaBackground = document.querySelector(".midia_background");
+            if (!midiaBackground) return;
+
+            const video = document.createElement("video");
+            video.src = "video_de_fundo.mp4";
+            video.autoplay = true;
+            video.muted = true;
+            video.playsInline = true;
+            video.loop = true;
+            video.preload = "metadata";
+            video.style.opacity = "0";
+
+            video.addEventListener("canplay", () => {
+                video.style.opacity = "1";
+                video.play().catch(() => {});
+            }, { once: true });
+
+            midiaBackground.appendChild(video);
+        });
+
+        // Transição de ondas + navegação segura
+        document.addEventListener("DOMContentLoaded", () => {
+            const wave = document.getElementById("waveTransition");
+            let navegando = false;
+
+            if (wave && sessionStorage.getItem("waveTransitionActive") === "true") {
+                sessionStorage.removeItem("waveTransitionActive");
+                wave.classList.add("is-covered");
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        wave.classList.remove("is-covered");
+                        wave.classList.add("is-leaving");
+                    });
+                });
+
+                setTimeout(() => {
+                    wave.classList.remove("is-leaving");
+                }, 1100);
+            }
+
+            document.querySelectorAll("a[href]").forEach(link => {
+                link.addEventListener("click", (e) => {
+                    const href = link.getAttribute("href");
+                    if (
+                        !href ||
+                        href.startsWith("#") ||
+                        href.startsWith("mailto:") ||
+                        href.startsWith("tel:") ||
+                        href.startsWith("http") ||
+                        link.target === "_blank" ||
+                        e.ctrlKey || e.metaKey || e.shiftKey || e.altKey ||
+                        e.button !== 0
+                    ) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    if (navegando) return;
+                    navegando = true;
+
+                    const destino = link.href;
+
+                    if (!wave) {
+                        window.location.assign(destino);
+                        return;
+                    }
+
+                    sessionStorage.setItem("waveTransitionActive", "true");
+                    wave.classList.remove("is-leaving");
+                    wave.classList.add("is-entering");
+
+                    setTimeout(() => {
+                        window.location.assign(destino);
+                    }, 980);
+
+                    setTimeout(() => {
+                        if (window.location.href !== destino) {
+                            window.location.href = destino;
+                        }
+                    }, 1600);
+                });
+            });
+
+            function obterMidiasProjeto(projeto) {
+                if (!projeto) return [];
+                if (Array.isArray(projeto.midias) && projeto.midias.length > 0) {
+                    return projeto.midias.filter(item => {
+                        if (!item) return false;
+                        return Boolean(
+                            item.src?.trim() ||
+                            (Array.isArray(item.paginas) && item.paginas.length > 0) ||
+                            (Array.isArray(item.slides) && item.slides.length > 0) ||
+                            item.embedUrl?.trim()
+                        );
+                    });
+                }
+                if (projeto.midia && projeto.midia.src?.trim()) {
+                    return [projeto.midia];
+                }
+                return [];
+            }
+
+            function projetoEmProducao(projeto) {
+                if (!projeto || projeto.emProducao === true) return true;
+                const temTitulo = Boolean(projeto.titulo && projeto.titulo.trim());
+                const temResumo = Boolean(projeto.resumo && projeto.resumo.trim());
+                const temMidia = Boolean(
+                    projeto.cardFoto?.trim() ||
+                    obterMidiasProjeto(projeto).length > 0
+                );
+                return !temTitulo && !temResumo && !temMidia;
+            }
+
+            const carrossel = document.getElementById("carrosselCriativo");
+            const trilha = document.getElementById("trilhaCards");
+
+            function criarElementoMidia(item, { expandido = false, autoplay = false } = {}) {
+                const isFile = window.location.protocol === "file:";
+
+                if (item.tipo === "video") {
+                    const vid = document.createElement("video");
+                    vid.src = item.src;
+                    if (item.poster) vid.poster = item.poster;
+                    vid.controls = true;
+                    vid.playsInline = true;
+                    vid.loop = true;
+                    vid.preload = expandido ? "auto" : "metadata";
+                    if (autoplay) {
+                        vid.muted = true;
+                        vid.play().catch(() => {});
+                    }
+                    return vid;
+                }
+
+                if (item.tipo === "pdf") {
+                    if (Array.isArray(item.paginas) && item.paginas.length > 0) {
+                        const box = document.createElement("div");
+                        box.className = "pdf-paginas-fallback";
+                        item.paginas.forEach((srcPag, i) => {
+                            const img = document.createElement("img");
+                            img.src = srcPag;
+                            img.alt = `${item.titulo || "PDF"} - página ${i + 1}`;
+                            img.loading = "lazy";
+                            box.appendChild(img);
+                        });
+                        return box;
+                    }
+
+                    if (isFile) {
+                        const card = document.createElement("div");
+                        card.className = "midia-fallback-card";
+                        card.innerHTML = `
+                            <strong>${item.titulo || "Documento PDF"}</strong>
+                            <p>Visualização embutida bloqueada em <code>file://</code>. Abra em nova aba ou use um servidor local.</p>
+                            <div class="midia-fallback-acoes">
+                                <a href="${item.src}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+                                <a href="${item.src}" download>Baixar PDF</a>
+                            </div>
+                        `;
+                        return card;
+                    }
+
+                    const obj = document.createElement("object");
+                    obj.className = "midia-embed-frame";
+                    obj.data = `${item.src}#view=FitH`;
+                    obj.type = "application/pdf";
+                    obj.innerHTML = `
+                        <div class="midia-fallback-card">
+                            <p>Não foi possível exibir o PDF neste navegador.</p>
+                            <a href="${item.src}" target="_blank" rel="noopener noreferrer">Abrir PDF</a>
+                        </div>
+                    `;
+                    return obj;
+                }
+
+                if (item.tipo === "apresentacao") {
+                    if (Array.isArray(item.slides) && item.slides.length > 0) {
+                        let slideIdx = 0;
+                        const wrap = document.createElement("div");
+                        wrap.className = "apresentacao-slides";
+
+                        const img = document.createElement("img");
+                        img.src = item.slides[0];
+                        img.alt = `${item.titulo || "Apresentação"} - slide 1`;
+
+                        const barra = document.createElement("div");
+                        barra.className = "apresentacao-barra";
+
+                        const btnAnt = document.createElement("button");
+                        btnAnt.type = "button";
+                        btnAnt.textContent = "‹ Slide";
+
+                        const info = document.createElement("span");
+                        info.textContent = `1 / ${item.slides.length}`;
+
+                        const btnProx = document.createElement("button");
+                        btnProx.type = "button";
+                        btnProx.textContent = "Slide ›";
+
+                        const atualizarSlide = (novoIdx) => {
+                            slideIdx = (novoIdx + item.slides.length) % item.slides.length;
+                            img.src = item.slides[slideIdx];
+                            img.alt = `${item.titulo || "Apresentação"} - slide ${slideIdx + 1}`;
+                            info.textContent = `${slideIdx + 1} / ${item.slides.length}`;
+                        };
+
+                        btnAnt.addEventListener("click", (e) => { e.stopPropagation(); atualizarSlide(slideIdx - 1); });
+                        btnProx.addEventListener("click", (e) => { e.stopPropagation(); atualizarSlide(slideIdx + 1); });
+
+                        barra.append(btnAnt, info, btnProx);
+                        wrap.append(img, barra);
+                        return wrap;
+                    }
+
+                    if (item.embedUrl && !isFile) {
+                        const iframe = document.createElement("iframe");
+                        iframe.className = "midia-embed-frame";
+                        iframe.src = item.embedUrl;
+                        iframe.allowFullscreen = true;
+                        iframe.loading = "lazy";
+                        return iframe;
+                    }
+
+                    const card = document.createElement("div");
+                    card.className = "midia-fallback-card";
+                    card.innerHTML = `
+                        <strong>${item.titulo || "Apresentação"}</strong>
+                        <p>Adicione <code>slides</code> para visualização offline ou abra o link da apresentação.</p>
+                        ${item.embedUrl ? `<a href="${item.embedUrl}" target="_blank" rel="noopener noreferrer">Abrir apresentação</a>` : ""}
+                    `;
+                    return card;
+                }
+
+                const img = document.createElement("img");
+                img.src = item.src;
+                img.alt = item.alt || item.titulo || "Imagem";
+                img.loading = "eager";
+                return img;
+            }
+
+            function criarCardBotao(projeto, ehClone = false) {
+                const emProducao = projetoEmProducao(projeto);
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = emProducao ? "card-projeto is-producao" : "card-projeto";
+                btn.dataset.id = projeto.id;
+                if (ehClone) {
+                    btn.setAttribute("aria-hidden", "true");
+                    btn.tabIndex = -1;
+                }
+
+                const tagTexto = emProducao ? "Em fase de produção" : (projeto.tag || "Projeto");
+                const tituloTexto = emProducao ? "Projeto em desenvolvimento" : projeto.titulo;
+                const resumoTexto = emProducao
+                    ? "Conteúdo ainda não definido. Em breve fotos, vídeos e detalhes aqui."
+                    : (projeto.resumo || "");
+
+                const fotoSrc = projeto.cardFoto?.trim();
+                const fotoHtml = (!emProducao && fotoSrc)
+                    ? `<img src="${fotoSrc}" alt="${projeto.cardFotoAlt || tituloTexto}">`
+                    : `<div class="placeholder-producao"><span>⏳</span><small>Em fase de produção</small></div>`;
+
+                btn.innerHTML = `
+                    <div class="card-foto-wrap">
+                        ${fotoHtml}
+                    </div>
+                    <div class="card-corpo">
+                        <span class="card-tag">${tagTexto}</span>
+                        <h3>${tituloTexto}</h3>
+                        <p>${resumoTexto}</p>
+                    </div>
+                `;
+                return btn;
+            }
+
+            function montarGrupo(ehClone = false) {
+                const grupo = document.createElement("div");
+                grupo.className = "grupo-cards";
+                PROJETOS_CRIATIVOS.forEach(proj => grupo.appendChild(criarCardBotao(proj, ehClone)));
+                return grupo;
+            }
+
+            let larguraCiclo = 0;
+            let posicaoX = 0;
+            let pausadoPorHover = false;
+            let ultimoTempo = null;
+            const velocidadePxPorSeg = 55;
+
+            function inicializarCarrossel() {
+                if (!trilha || !carrossel || PROJETOS_CRIATIVOS.length === 0) return;
+
+                trilha.innerHTML = "";
+                const grupoBase = montarGrupo(false);
+                trilha.appendChild(grupoBase);
+
+                const larguraBase = Math.max(grupoBase.getBoundingClientRect().width, 1);
+                const copias = Math.max(2, Math.ceil((carrossel.clientWidth * 2) / larguraBase) + 1);
+
+                for (let i = 1; i < copias; i++) {
+                    trilha.appendChild(montarGrupo(true));
+                }
+
+                larguraCiclo = grupoBase.getBoundingClientRect().width || larguraBase;
+            }
+
+            function animarCarrossel(tempoAtual) {
+                if (ultimoTempo === null) ultimoTempo = tempoAtual;
+                const dt = Math.min((tempoAtual - ultimoTempo) / 1000, 0.05);
+                ultimoTempo = tempoAtual;
+
+                const modalAberto = document.body.classList.contains("modal-aberto");
+                const lightboxAberto = document.body.classList.contains("lightbox-aberto");
+
+                if (!pausadoPorHover && !modalAberto && !lightboxAberto && larguraCiclo > 0) {
+                    posicaoX -= velocidadePxPorSeg * dt;
+                    if (posicaoX <= -larguraCiclo) {
+                        posicaoX += larguraCiclo;
+                    }
+                }
+
+                if (trilha) {
+                    trilha.style.transform = `translate3d(${posicaoX}px, 0, 0)`;
+                }
+
+                requestAnimationFrame(animarCarrossel);
+            }
+
+            carrossel.addEventListener("mouseenter", () => { pausadoPorHover = true; });
+            carrossel.addEventListener("mouseleave", () => { pausadoPorHover = false; });
+            carrossel.addEventListener("focusin", () => { pausadoPorHover = true; });
+            carrossel.addEventListener("focusout", () => { pausadoPorHover = false; });
+
+            const modal = document.getElementById("modalCriativo");
+            const modalFechar = document.getElementById("modalCriativoFechar");
+            const modalMidia = document.getElementById("modalCriativoMidia");
+            const modalTag = document.getElementById("modalCriativoTag");
+            const modalTitulo = document.getElementById("modalCriativoTitulo");
+            const modalResumo = document.getElementById("modalCriativoResumo");
+            const modalDetalhes = document.getElementById("modalCriativoDetalhes");
+
+            const midiaPrev = document.getElementById("midiaPrev");
+            const midiaNext = document.getElementById("midiaNext");
+            const midiaContador = document.getElementById("midiaContador");
+            const modalMidiaThumbs = document.getElementById("modalMidiaThumbs");
+            const btnExpandir = document.getElementById("btnExpandirMidia");
+
+            const lightbox = document.getElementById("lightboxMidia");
+            const lightboxFechar = document.getElementById("lightboxFechar");
+            const lightboxConteudo = document.getElementById("lightboxConteudo");
+            const lightboxPrev = document.getElementById("lightboxPrev");
+            const lightboxNext = document.getElementById("lightboxNext");
+
+            let midiasAtivas = [];
+            let indiceMidia = 0;
+
+            function pausarVideos(container) {
+                container?.querySelectorAll("video").forEach(v => v.pause());
+            }
+
+            function renderizarCarrosselMidias(targetEl, index, opts = {}) {
+                if (!midiasAtivas.length || !targetEl) return;
+                indiceMidia = (index + midiasAtivas.length) % midiasAtivas.length;
+
+                pausarVideos(targetEl);
+                targetEl.innerHTML = "";
+                targetEl.appendChild(criarElementoMidia(midiasAtivas[indiceMidia], opts));
+
+                const multiplo = midiasAtivas.length > 1;
+                if (midiaContador) {
+                    midiaContador.textContent = `${indiceMidia + 1} / ${midiasAtivas.length}`;
+                    midiaContador.style.display = multiplo ? "" : "none";
+                }
+                if (midiaPrev) midiaPrev.style.display = multiplo ? "" : "none";
+                if (midiaNext) midiaNext.style.display = multiplo ? "" : "none";
+                if (lightboxPrev) lightboxPrev.style.display = multiplo ? "" : "none";
+                if (lightboxNext) lightboxNext.style.display = multiplo ? "" : "none";
+
+                if (modalMidiaThumbs) {
+                    modalMidiaThumbs.hidden = !multiplo;
+                    if (multiplo) {
+                        modalMidiaThumbs.innerHTML = "";
+                        midiasAtivas.forEach((m, i) => {
+                            const b = document.createElement("button");
+                            b.type = "button";
+                            b.className = `midia-thumb${i === indiceMidia ? " ativa" : ""}`;
+                            b.textContent = m.titulo || `${(m.tipo || "MÍDIA").toUpperCase()} ${i + 1}`;
+                            b.addEventListener("click", () => {
+                                renderizarCarrosselMidias(modalMidia, i, { expandido: false, autoplay: false });
+                                if (lightbox?.classList.contains("ativo")) {
+                                    renderizarCarrosselMidias(lightboxConteudo, i, { expandido: true, autoplay: true });
+                                }
+                            });
+                            modalMidiaThumbs.appendChild(b);
+                        });
+                    }
+                }
+            }
+
+            function mudarMidia(delta) {
+                if (!midiasAtivas.length) return;
+                const prox = (indiceMidia + delta + midiasAtivas.length) % midiasAtivas.length;
+                renderizarCarrosselMidias(modalMidia, prox, { expandido: false, autoplay: false });
+                if (lightbox?.classList.contains("ativo")) {
+                    renderizarCarrosselMidias(lightboxConteudo, prox, { expandido: true, autoplay: true });
+                }
+            }
+
+            function abrirModal(projeto) {
+                const emProducao = projetoEmProducao(projeto);
+                midiasAtivas = emProducao ? [] : obterMidiasProjeto(projeto);
+                indiceMidia = 0;
+
+                modalTag.textContent = emProducao ? "Em fase de produção" : (projeto.tag || "Projeto");
+                modalTitulo.textContent = emProducao ? "Projeto em desenvolvimento" : (projeto.titulo || "Projeto");
+                modalResumo.textContent = emProducao
+                    ? "Este espaço ainda está sendo preparado e receberá mídia em breve."
+                    : (projeto.resumo || "");
+                modalDetalhes.textContent = emProducao
+                    ? "Nenhuma foto ou vídeo foi vinculado a este card no código até o momento."
+                    : (projeto.detalhes || "");
+
+                pausarVideos(modalMidia);
+                modalMidia.innerHTML = "";
+
+                if (midiasAtivas.length > 0) {
+                    renderizarCarrosselMidias(modalMidia, 0, { expandido: false, autoplay: false });
+                    if (btnExpandir) btnExpandir.style.display = "";
+                } else {
+                    modalMidia.innerHTML = `<div class="modal-producao-aviso">⏳ Em fase de produção</div>`;
+                    if (midiaContador) midiaContador.style.display = "none";
+                    if (midiaPrev) midiaPrev.style.display = "none";
+                    if (midiaNext) midiaNext.style.display = "none";
+                    if (modalMidiaThumbs) modalMidiaThumbs.hidden = true;
+                    if (btnExpandir) btnExpandir.style.display = "none";
+                }
+
+                modal.classList.add("ativo");
+                modal.setAttribute("aria-hidden", "false");
+                document.body.classList.add("modal-aberto");
+            }
+
+            function fecharModal() {
+                pausarVideos(modalMidia);
+                fecharLightbox();
+                modal.classList.remove("ativo");
+                modal.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("modal-aberto");
+            }
+
+            function abrirLightbox() {
+                if (!midiasAtivas.length) return;
+                pausarVideos(modalMidia);
+                renderizarCarrosselMidias(lightboxConteudo, indiceMidia, { expandido: true, autoplay: true });
+
+                lightbox.classList.add("ativo");
+                lightbox.setAttribute("aria-hidden", "false");
+                document.body.classList.add("lightbox-aberto");
+            }
+
+            function fecharLightbox() {
+                pausarVideos(lightboxConteudo);
+                lightbox.classList.remove("ativo");
+                lightbox.setAttribute("aria-hidden", "true");
+                document.body.classList.remove("lightbox-aberto");
+            }
+
+            trilha.addEventListener("click", (e) => {
+                const card = e.target.closest(".card-projeto");
+                if (!card) return;
+                const projeto = PROJETOS_CRIATIVOS.find(p => p.id === card.dataset.id);
+                if (projeto) abrirModal(projeto);
+            });
+
+            midiaPrev?.addEventListener("click", () => mudarMidia(-1));
+            midiaNext?.addEventListener("click", () => mudarMidia(1));
+            lightboxPrev?.addEventListener("click", () => mudarMidia(-1));
+            lightboxNext?.addEventListener("click", () => mudarMidia(1));
+
+            btnExpandir?.addEventListener("click", abrirLightbox);
+            modalFechar?.addEventListener("click", fecharModal);
+            lightboxFechar?.addEventListener("click", fecharLightbox);
+
+            modal?.addEventListener("click", (e) => {
+                if (e.target === modal) fecharModal();
+            });
+            lightbox?.addEventListener("click", (e) => {
+                if (e.target === lightbox) fecharLightbox();
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    if (lightbox?.classList.contains("ativo")) fecharLightbox();
+                    else if (modal?.classList.contains("ativo")) fecharModal();
+                } else if (e.key === "ArrowLeft" && (lightbox?.classList.contains("ativo") || modal?.classList.contains("ativo"))) {
+                    mudarMidia(-1);
+                } else if (e.key === "ArrowRight" && (lightbox?.classList.contains("ativo") || modal?.classList.contains("ativo"))) {
+                    mudarMidia(1);
+                }
+            });
+
+            inicializarCarrossel();
+            window.addEventListener("load", () => {
+                const g = trilha.querySelector(".grupo-cards");
+                if (g) larguraCiclo = g.getBoundingClientRect().width || larguraCiclo;
+            });
+            window.addEventListener("resize", inicializarCarrossel);
+            requestAnimationFrame(animarCarrossel);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOBRE MIM</title>
+    <link rel="stylesheet" href="sobremim.css">
+</head>
+<body>
+
+
+
+
+    <!-- Overlay da transição de ondas -->
+<div class="wave-transition" id="waveTransition" aria-hidden="true">
+    <div class="wave-layer wave-1">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,64 C240,120 480,0 720,64 C960,128 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+    <div class="wave-layer wave-2">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,48 C300,110 600,0 900,56 C1150,104 1320,24 1440,48 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+    <div class="wave-layer wave-3">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,72 C280,10 560,120 840,56 C1120,0 1300,90 1440,48 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+    <div class="wave-layer wave-4">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,56 C320,120 640,10 960,64 C1200,104 1350,30 1440,56 L1440,120 L0,120 Z"></path>
+        </svg>
+    </div>
+</div>
+
+
+
+
+    <ul class="menu">
+        <li><a href="../pagina_inicio/index.html">INÍCIO</a></li>
+        <li><a class="active" href="../pagina_sobre_mim/sobremim.html">SOBRE MIM</a></li>
+        <li><a href="../pagina_trajetoria/trajetoria.html">TRAJETÓRIA</a></li>
+        <li><a href="../pagina_capitacoes_habilidades/capacitacoeshabilidades.html">CAPACITAÇÕES/HABILIDADES</a></li>
+        <li><a href="../pagina_desenvolvimento-criativo/desenvolvimentocriativo.html"> DESENVOLVIMENTOS CRIATIVOS </a></li>
+        <li><a href="../pagina_contato/contato.html">CONTATO</a></li>
+    </ul>
+
+
+    <div class="quadrado">
+
+        <div class="texto">
+        
+
+            
+            <h1>Olá! Meu nome é Gabriel Henrique, nascido e criado em São Bernardo do Campo/SP.
+                Sou uma pessoa que quer vivenciar diversas fases da vida, não só de modo aleatório,
+                mas com a consciência de ter podido optar por aquilo e/ou negar. Com o tempo, fui
+                entendendo que o mundo ao meu redor pode ser apavorante, entretanto, por ser imensuravelmente
+                vasto, com suas novidades a desbravar e pelas quais se apaixonar, desenvolvo 
+                habilidades e ideias que hoje me ajudam a entender melhor como quero viver cada
+                dia da minha existência. Atualmente, uma das melhores, se não a melhor, habilidades
+                em uma pessoa é acordar, seja em qualquer momento do dia, conseguir saber que as 
+                escolhas de ser 'ela mesma' estão sob seu controle e não ter medo de ir em busca 
+                de novos rumos, pois sabe quem é, quem foi, quem quer ser e se descobrir no que ainda há de ser. 
+            </h1>
+      
+        </div>
+
+        <div class="clip" id="container">
+
+            <img src="fotoperfil.png" alt="foto2 de perfil" class="semelhante">
+        </div>
+
+    </div>
+
+
+
+    <script>
+
+
+
+document.addEventListener("DOMContentLoaded", () => {
+    const wave = document.getElementById("waveTransition");
+    if (!wave) return;
+
+    // 1. Se a página veio de uma transição interna, começa coberta e desce as ondas
+    if (sessionStorage.getItem("waveTransitionActive") === "true") {
+        sessionStorage.removeItem("waveTransitionActive");
+        wave.classList.add("is-covered");
+
+        // Força o navegador a renderizar o estado coberto antes de animar a saída
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+                wave.classList.remove("is-covered");
+                wave.classList.add("is-leaving");
+            });
+        });
+
+        // Limpa a classe ao final
+        setTimeout(() => {
+            wave.classList.remove("is-leaving");
+        }, 1100);
+    }
+
+    // 2. Intercepta cliques nos links do menu (e outros links internos)
+    document.querySelectorAll("a[href]").forEach(link => {
+        link.addEventListener("click", (e) => {
+            const href = link.getAttribute("href");
+
+            // Ignora âncoras (#), links externos, e-mail, telefone ou novas abas
+            if (
+                !href ||
+                href.startsWith("#") ||
+                href.startsWith("mailto:") ||
+                href.startsWith("tel:") ||
+                href.startsWith("http") ||
+                link.target === "_blank"
+            ) {
+                return;
+            }
+
+            e.preventDefault();
+            sessionStorage.setItem("waveTransitionActive", "true");
+            wave.classList.remove("is-leaving");
+            wave.classList.add("is-entering");
+
+            // Tempo para todas as ondas subirem e cobrirem a tela antes de trocar de página
+            setTimeout(() => {
+                window.location.href = href;
+            }, 980);
+        });
+    });
+});
+
+    </script>
+    
+</body>
+</html>

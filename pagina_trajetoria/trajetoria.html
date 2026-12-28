@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRAJETÓRIA</title>
+    <link rel="stylesheet" href="trajetoria.css">
+</head>
+<body>
+    <!-- Overlay da transição de ondas -->
+    <div class="wave-transition" id="waveTransition" aria-hidden="true">
+        <div class="wave-layer wave-1">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,64 C240,120 480,0 720,64 C960,128 1200,16 1440,64 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="wave-layer wave-2">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,48 C300,110 600,0 900,56 C1150,104 1320,24 1440,48 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="wave-layer wave-3">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,72 C280,10 560,120 840,56 C1120,0 1300,90 1440,48 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+        <div class="wave-layer wave-4">
+            <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+                <path d="M0,56 C320,120 640,10 960,64 C1200,104 1350,30 1440,56 L1440,120 L0,120 Z"></path>
+            </svg>
+        </div>
+    </div>
+
+    <ul class="menu">
+        <li><a href="../pagina_inicio/index.html">INÍCIO</a></li>
+        <li><a href="../pagina_sobre_mim/sobremim.html">SOBRE MIM</a></li>
+        <li><a class="active" href="../pagina_trajetoria/trajetoria.html">TRAJETÓRIA</a></li>
+        <li><a href="../pagina_capitacoes_habilidades/capacitacoeshabilidades.html">CAPACITAÇÕES/HABILIDADES</a></li>
+        <li><a href="../pagina_desenvolvimento-criativo/desenvolvimentocriativo.html"> DESENVOLVIMENTOS CRIATIVOS </a></li>
+        <li><a href="../pagina_contato/contato.html">CONTATO</a></li>
+    </ul>
+
+    <div class="mapa">
+        <!-- CARTEIRA ASSINADA -->
+        <div class="pasta_carteira">
+            <h1>CARTEIRA ASSINADA</h1>
+            <div class="carteira_ass carrossel">
+                <button type="button" class="seta esquerda" aria-label="Anterior">&#10094;</button>
+
+                <ul class="lista-trabalhos">
+                    <li class="item-trabalho ativo" data-id="clt-1">
+                        <button type="button" class="btn-icone" aria-label="Ver ficha técnica de Cargo 1 - Empresa A">
+                            <span class="icone-animado"> <img src="imagens/hospital.svg" alt="hospital animado"> </span>
+                            <span class="rotulo-trabalho">Cargo 1: JOVEM APRENDIZ ADM - Santa Helena </span>
+                            <small class="dica-clique">Clique para ver a ficha</small>
+                        </button>
+                    </li>
+                    <li class="item-trabalho" data-id="clt-2">
+                        <button type="button" class="btn-icone" aria-label="Ver ficha técnica de Cargo 2 - Empresa B">
+                            <span class="icone-animado"><img src="imagens/trabalhologistica.svg" alt="logistica animado" ></span>
+                            <span class="rotulo-trabalho">Cargo 2: Auxiliar de Logística - Shopee Express </span>
+                            <small class="dica-clique">Clique para ver a ficha</small>
+                        </button>
+                    </li>
+                </ul>
+
+                <button type="button" class="seta direita" aria-label="Próximo">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- FREELANCER -->
+        <div class="pasta_freelancer">
+            <h1>FREELANCER</h1>
+            <div class="freelancer carrossel">
+                <button type="button" class="seta esquerda" aria-label="Anterior">&#10094;</button>
+
+                <ul class="lista-trabalhos">
+                    <li class="item-trabalho ativo" data-id="free-1">
+                        <button type="button" class="btn-icone" aria-label="Ver ficha técnica de Projeto Web - Cliente X">
+                            <span class="icone-animado"><img src="imagens/trabalhopousadadospescadores.svg" alt="pousada animado" ></span>
+                            <span class="rotulo-trabalho"> CUMIM - (ajudante de garçõm) </span>
+                            <small class="dica-clique">Clique para ver a ficha</small>
+                        </button>
+                    </li>
+                </ul>
+
+                <button type="button" class="seta direita" aria-label="Próximo">&#10095;</button>
+            </div>
+        </div>
+
+        <!-- EXPERIÊNCIAS -->
+        <div class="pasta_experiencias">
+            <h1>EXPERIÊNCIAS</h1>
+            <div class="experiencias carrossel">
+                <button type="button" class="seta esquerda" aria-label="Anterior">&#10094;</button>
+
+                <ul class="lista-trabalhos">
+                    <li class="item-trabalho ativo" data-id="exp-1">
+                        <button type="button" class="btn-icone" aria-label="Ver ficha técnica de Voluntariado">
+                            <span class="icone-animado"><img src="imagens/trabalhodonari.svg" alt="donari animacao"></span>
+                            <span class="rotulo-trabalho">VOLUNTÁRIO / Projeto Pessoal DONARI </span>
+                            <small class="dica-clique">Clique para ver a ficha</small>
+                        </button>
+                    </li>
+                </ul>
+
+                <button type="button" class="seta direita" aria-label="Próximo">&#10095;</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE FICHA TÉCNICA -->
+    <div class="modal-backdrop" id="modal-ficha" aria-hidden="true">
+        <div class="modal-ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
+            <button type="button" class="modal-fechar" aria-label="Fechar ficha técnica">&times;</button>
+
+            <div class="ficha-cabecalho">
+                <div class="ficha-icone" id="ficha-icone"><img src="imagens/hospital.svg" alt="hospital animado"></div>
+                <div>
+                    <h2 id="ficha-titulo">JOVEM APRENDIZ - AUX ADM</h2>
+                    <p class="ficha-meta">
+                        <span id="ficha-local">Local</span> &bull; <span id="ficha-periodo">Período</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="ficha-secao">
+                <h3>Resumo do local</h3>
+                <p id="ficha-resumo"></p>
+            </div>
+
+            <div class="ficha-secao">
+                <h3>Aptidões e serviços</h3>
+                <ul class="ficha-aptidoes" id="ficha-aptidoes"></ul>
+            </div>
+
+            <div class="ficha-secao ficha-midia-secao">
+                <div class="ficha-midia-topo">
+                    <h3>Fotos e vídeos</h3>
+                </div>
+                <div class="ficha-midia-grid" id="ficha-midia-grid"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX DE MÍDIA (ATÉ 90% DA TELA) -->
+    <div class="lightbox-backdrop" id="lightbox-midia" aria-hidden="true">
+        <div class="lightbox-palco" role="dialog" aria-modal="true" aria-label="Visualização ampliada">
+            <button type="button" class="lightbox-fechar" aria-label="Fechar visualização">&times;</button>
+            <div class="lightbox-conteudo" id="lightbox-conteudo"></div>
+            <p class="lightbox-legenda" id="lightbox-legenda"></p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const wave = document.getElementById("waveTransition");
+            if (!wave) return;
+
+            if (sessionStorage.getItem("waveTransitionActive") === "true") {
+                sessionStorage.removeItem("waveTransitionActive");
+                wave.classList.add("is-covered");
+
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        wave.classList.remove("is-covered");
+                        wave.classList.add("is-leaving");
+                    });
+                });
+
+                setTimeout(() => {
+                    wave.classList.remove("is-leaving");
+                }, 1100);
+            }
+
+            document.querySelectorAll("a[href]").forEach(link => {
+                link.addEventListener("click", (e) => {
+                    const href = link.getAttribute("href");
+
+                    if (
+                        !href ||
+                        href.startsWith("#") ||
+                        href.startsWith("mailto:") ||
+                        href.startsWith("tel:") ||
+                        href.startsWith("http") ||
+                        link.target === "_blank"
+                    ) {
+                        return;
+                    }
+
+                    e.preventDefault();
+                    sessionStorage.setItem("waveTransitionActive", "true");
+                    wave.classList.remove("is-leaving");
+                    wave.classList.add("is-entering");
+
+                    setTimeout(() => {
+                        window.location.href = href;
+                    }, 980);
+                });
+            });
+        });
+
+        const fichasTecnicas = {
+            'clt-1': {
+                titulo: 'Cargo 1 - AUX ADM, Ambulatório - Hospital Santa Helena',
+                local: 'São Bernardo do Campo - SP (Presencial)',
+                periodo: '16/06/2025 - 02/10/2026',
+                icone: '',
+                resumo: 'Atuação no time de operações administrativas, suporte técnico e melhoria contínua de rotinas. Documentação de informações sobre os pacientes e suas ações com seus planos de saúde e auxílio no uso das ferramentas de atendimento (totem, recepção, aplicativo, canais de comunicação e/ou denúncia).',
+                aptidoes: ['Atendimento ao cliente', 'Organização de processos', 'Excel intermediário', 'Relatórios', 'Banco de informações', 'Documentação', 'Atendente de Operação', 'Repositor', 'AUX - Almoxarifado']
+            },
+            'clt-2': {
+                titulo: 'Cargo 2 - Aux de Logística - Shopee Express',
+                local: 'São Bernardo do Campo - SP (Presencial)',
+                periodo: '11/12/2025 - 24/01/2027',
+                icone: '',
+                resumo: 'Coordenação de demandas internas e interface entre equipes, com perspectivas de desenvolvimento atreladas à chegada de produtos para vistoria, monitoramento e distribuição até a certificação e transporte ao caminhão.',
+                aptidoes: ['Gestão de prazos', 'Leitura e interpretação', 'Comunicação', 'Controle de processos e funcionalidades', 'Manuseio de ferramentas', 'Normas de segurança', 'Sistemas de gestão (WMS)']
+            },
+            'free-1': {
+                titulo: 'Cumim (Ajudante de garçom) - Pousada dos Pescadores',
+                local: 'Riacho Grande - SP',
+                periodo: '13/04/2025 - 15/06/2025',
+                icone: '',
+                resumo: 'Trabalho em equipe para atendimento ao público, anotações de pedidos, circulação e entrega nas mesas, com perfil acolhedor e informativo.',
+                aptidoes: ['Trabalho em equipe', 'Comunicação', 'Proatividade', 'Dinamismo', 'Capacidade emocional/psicológica', 'Receptivo']
+            },
+            'exp-1': {
+                titulo: 'Diretor Geral - DONARI',
+                local: 'São Bernardo do Campo/SP',
+                periodo: 'Projeto voluntário',
+                icone: '',
+                resumo: 'ONG de assistência a crianças em vulnerabilidade social, arrecadando roupas, brinquedos, alimentos não perecíveis e produtos de higiene pessoal, junto a oficinas lúdicas e de ensino básico infantojuvenil.',
+                aptidoes: ['Trabalho em equipe', 'Gestão de pessoas', 'Softwares de administração', 'Comunicação', 'Participação ativa']
+            }
+        };
+
+        // ÚNICA forma de adicionar mídia: edite este objeto direto no código
+        const midiaPorTrabalho = {
+            'clt-1': [
+                { tipo: 'imagem', url: 'imagens/hospital.svg', legenda: 'Ambulatório - Hospital Santa Helena' },
+                { tipo: 'imagem', url: 'imagens/trabalhosantahelena.jpeg', legenda: 'Trabalho - Hospital Santa Helena' }
+            ],
+            'clt-2': [
+                { tipo: 'imagem', url: 'imagens/trabalhologistica.svg', legenda: 'Operação logística' }
+            ],
+            'free-1': [
+                { tipo: 'imagem', url: 'imagens/trabalhopousadadospescadores.svg', legenda: 'Pousada dos Pescadores' },
+                { tipo: 'imagem', url: 'imagens/freelancerpousadadospescadores.webp', legenda: 'Pousada dos Pescadores - Ambiente' }
+            ],
+            'exp-1': [
+                { tipo: 'imagem', url: 'imagens/trabalhodonari.svg', legenda: 'Projeto DONARI' },
+                { tipo: 'imagem', url: 'imagens/donarichegadaacasatransitoria.jpeg', legenda: 'Projeto DONARI - Chegada a casa Transitória' },
+                { tipo: 'imagem', url: 'imagens/donaricriancasemdiversao.jpeg', legenda: 'Projeto DONARI - Crianças se divertindo' },
+                { tipo: 'imagem', url: 'imagens/donaricriancasjogos.jpeg', legenda: 'Projeto DONARI - Crianças jogando' },
+                { tipo: 'imagem', url: 'imagens/donarifotoemgrupo.jpeg', legenda: 'Projeto DONARI - Foto em grupo' },
+                { tipo: 'imagem', url: 'imagens/donariprimeirareuniao.jpeg', legenda: 'Projeto DONARI - 1ª Reunião' },
+                { tipo: 'imagem', url: 'imagens/donarisegundareuniao.jpeg', legenda: 'Projeto DONARI - 2ª Reunião' },
+                { tipo: 'video', url: 'videos/donaribazarcasatransitoria.mp4', legenda: 'Projeto DONARI - Bazar Casa Transitória' },
+                { tipo: 'video', url: 'videos/donricriancasjogodepesca.mp4', legenda: 'Projeto DONARI - Jogo da Pesca' },
+                { tipo: 'embed', url: 'https://www.canva.com/design/DAHJWxHMd2w/GqL5m6QUOqK-pWS7btWLdw/view', legenda: 'Apresentação - Projeto Avança' },
+                { tipo: 'embed', url: 'https://www.canva.com/design/DAHe3l1nedI/6kYV0uaeCDUG2kxx7ASQHA/view', legenda: 'Apresentação - Donari Indicadores' },
+                { tipo: 'embed', url: 'https://www.canva.com/design/DAG4gwf2xwk/nHcxDRWOSTH88rtz79NUMg/view', legenda: 'Apresentação - Consciência Negra' },
+                { tipo: 'embed', url: 'https://www.canva.com/design/DAFxWRsuKO4/mySG_3IMj76XPTOdu6woMQ/view', legenda: 'Apresentação - Café Literário - Determinação' },
+            ]
+        };
+
+        const gridMidia = document.getElementById('ficha-midia-grid');
+        const lightbox = document.getElementById('lightbox-midia');
+        const lightboxConteudo = document.getElementById('lightbox-conteudo');
+        const lightboxLegenda = document.getElementById('lightbox-legenda');
+        const btnFecharLightbox = lightbox?.querySelector('.lightbox-fechar');
+
+        function ehVideo(item) {
+            return item.tipo === 'video' || (item.tipo && item.tipo.startsWith('video/'));
+        }
+
+        function ehEmbedOuPdf(item) {
+            return item.tipo === 'embed' || item.tipo === 'apresentacao' || item.tipo === 'pdf';
+        }
+
+        function normalizarUrlEmbed(url) {
+            const limpa = (url || '').trim();
+            if (!limpa) return '';
+
+            try {
+                const parsed = new URL(limpa, window.location.href);
+                if (parsed.hostname.includes('canva.com') && !parsed.searchParams.has('embed')) {
+                    parsed.searchParams.set('embed', '');
+                    return parsed.toString().replace(/=$/, '');
+                }
+                return parsed.toString();
+            } catch {
+                return limpa;
+            }
+        }
+
+        function criarElementoMidia(item, { modoLightbox = false } = {}) {
+            const urlLimpa = (item.url || '').trim();
+            const legenda = item.legenda || item.nome || 'Mídia';
+
+            if (ehVideo(item)) {
+                const video = document.createElement('video');
+                video.src = urlLimpa;
+                video.playsInline = true;
+
+                if (modoLightbox) {
+                    video.controls = true;
+                    video.autoplay = true;
+                    video.addEventListener('error', () => {
+                        lightboxConteudo.innerHTML = `<p style="color:#ffb4b4;padding:16px;">Não foi possível carregar o vídeo: ${urlLimpa}</p>`;
+                    });
+                } else {
+                    video.preload = 'metadata';
+                    video.muted = true;
+                }
+                return video;
+            }
+
+            if (ehEmbedOuPdf(item)) {
+                const srcEmbed = normalizarUrlEmbed(urlLimpa);
+                const linkExternoUrl = (item.linkExterno || urlLimpa).trim();
+
+                const wrapper = document.createElement('div');
+                wrapper.style.display = 'flex';
+                wrapper.style.flexDirection = 'column';
+                wrapper.style.alignItems = 'center';
+                wrapper.style.justifyContent = 'center';
+                wrapper.style.gap = '12px';
+                wrapper.style.width = '100%';
+                wrapper.style.height = modoLightbox ? '72vh' : '100%';
+                wrapper.style.padding = modoLightbox ? '8px' : '12px';
+                wrapper.style.boxSizing = 'border-box';
+
+                const iframe = document.createElement('iframe');
+                iframe.src = srcEmbed;
+                iframe.title = legenda;
+                iframe.loading = 'lazy';
+                iframe.allowFullscreen = true;
+                iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+                iframe.style.width = '100%';
+                iframe.style.flex = '1';
+                iframe.style.minHeight = modoLightbox ? '320px' : '140px';
+                iframe.style.border = '0';
+                iframe.style.borderRadius = '8px';
+
+                if (!modoLightbox) {
+                    iframe.style.pointerEvents = 'none';
+                }
+
+                wrapper.appendChild(iframe);
+
+                if (linkExternoUrl) {
+                    const linkExterno = document.createElement('a');
+                    linkExterno.href = linkExternoUrl;
+                    linkExterno.target = '_blank';
+                    linkExterno.rel = 'noopener noreferrer';
+                    linkExterno.textContent = 'Abrir apresentação externa';
+                    linkExterno.className = 'btn-midia-acao';
+                    linkExterno.addEventListener('click', (e) => e.stopPropagation());
+                    wrapper.appendChild(linkExterno);
+                }
+
+                return wrapper;
+            }
+
+            const img = document.createElement('img');
+            img.src = urlLimpa;
+            img.alt = legenda;
+
+            if (modoLightbox) {
+                img.addEventListener('error', () => {
+                    lightboxConteudo.innerHTML = `<p style="color:#ffb4b4;padding:16px;">Não foi possível carregar a imagem: ${urlLimpa}</p>`;
+                });
+            }
+            return img;
+        }
+
+        function abrirLightbox(item) {
+            if (!lightbox || !lightboxConteudo) return;
+            lightboxConteudo.innerHTML = '';
+            lightboxConteudo.appendChild(criarElementoMidia(item, { modoLightbox: true }));
+
+            const texto = item.legenda || item.nome || '';
+            lightboxLegenda.textContent = texto;
+            lightboxLegenda.style.display = texto ? 'block' : 'none';
+
+            lightbox.classList.add('aberto');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function fecharLightbox() {
+            if (!lightbox || !lightboxConteudo) return;
+            const video = lightboxConteudo.querySelector('video');
+            if (video) video.pause();
+            lightbox.classList.remove('aberto');
+            lightbox.setAttribute('aria-hidden', 'true');
+            lightboxConteudo.innerHTML = '';
+        }
+
+        function renderizarMidias(id) {
+            gridMidia.innerHTML = '';
+            const lista = (midiaPorTrabalho[id] || []).filter((item) => (item.url || '').trim());
+
+            if (!lista.length) {
+                const vazio = document.createElement('p');
+                vazio.className = 'midia-vazia';
+                vazio.textContent = 'Nenhuma foto, vídeo ou apresentação cadastrada para esta etapa.';
+                gridMidia.appendChild(vazio);
+                return;
+            }
+
+            lista.forEach((item) => {
+                const card = document.createElement('div');
+                card.className = 'midia-card';
+
+                const elementoMidia = criarElementoMidia(item, { modoLightbox: false });
+
+                const btnExpandir = document.createElement('button');
+                btnExpandir.type = 'button';
+                btnExpandir.className = 'btn-midia-acao';
+                btnExpandir.textContent = 'Expandir';
+                btnExpandir.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    abrirLightbox(item);
+                });
+
+                card.addEventListener('click', () => abrirLightbox(item));
+                card.appendChild(elementoMidia);
+                card.appendChild(btnExpandir);
+                gridMidia.appendChild(card);
+            });
+        }
+
+        // Carrosséis independentes
+        document.querySelectorAll('.carrossel').forEach((carrossel) => {
+            const itens = carrossel.querySelectorAll('.item-trabalho');
+            const btnEsquerda = carrossel.querySelector('.seta.esquerda');
+            const btnDireita = carrossel.querySelector('.seta.direita');
+            let indiceAtual = 0;
+
+            function mostrarItem(indice) {
+                itens.forEach((item) => item.classList.remove('ativo'));
+                itens[indice].classList.add('ativo');
+            }
+
+            btnDireita?.addEventListener('click', () => {
+                indiceAtual = (indiceAtual + 1) % itens.length;
+                mostrarItem(indiceAtual);
+            });
+
+            btnEsquerda?.addEventListener('click', () => {
+                indiceAtual = (indiceAtual - 1 + itens.length) % itens.length;
+                mostrarItem(indiceAtual);
+            });
+        });
+
+        // Modal de ficha técnica
+        const modal = document.getElementById('modal-ficha');
+        const btnFechar = modal?.querySelector('.modal-fechar');
+        const fichaIcone = document.getElementById('ficha-icone');
+        const fichaTitulo = document.getElementById('ficha-titulo');
+        const fichaLocal = document.getElementById('ficha-local');
+        const fichaPeriodo = document.getElementById('ficha-periodo');
+        const fichaResumo = document.getElementById('ficha-resumo');
+        const fichaAptidoes = document.getElementById('ficha-aptidoes');
+
+        function abrirFicha(item) {
+            const id = item.dataset.id;
+            const dados = fichasTecnicas[id];
+            if (!dados || !modal) return;
+
+            renderizarMidias(id);
+
+            fichaTitulo.textContent = dados.titulo;
+            fichaLocal.textContent = dados.local;
+            fichaPeriodo.textContent = dados.periodo;
+            fichaResumo.textContent = dados.resumo;
+
+            const imgOrigem = item.querySelector('.icone-animado img');
+            if (imgOrigem) {
+                fichaIcone.innerHTML = `<img src="${imgOrigem.src}" alt="${imgOrigem.alt || dados.titulo}">`;
+            } else {
+                fichaIcone.textContent = dados.icone || '💼';
+            }
+
+            fichaAptidoes.innerHTML = '';
+            (dados.aptidoes || []).forEach((aptidao) => {
+                const li = document.createElement('li');
+                li.textContent = aptidao;
+                fichaAptidoes.appendChild(li);
+            });
+
+            modal.classList.add('aberto');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function fecharFicha() {
+            if (!modal) return;
+            modal.classList.remove('aberto');
+            modal.setAttribute('aria-hidden', 'true');
+        }
+
+        document.querySelectorAll('.item-trabalho .btn-icone').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.item-trabalho');
+                if (item) abrirFicha(item);
+            });
+        });
+
+        btnFechar?.addEventListener('click', fecharFicha);
+        modal?.addEventListener('click', (e) => {
+            if (e.target === modal) fecharFicha();
+        });
+
+        btnFecharLightbox?.addEventListener('click', fecharLightbox);
+        lightbox?.addEventListener('click', (e) => {
+            if (e.target === lightbox) fecharLightbox();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (lightbox?.classList.contains('aberto')) {
+                    fecharLightbox();
+                } else if (modal?.classList.contains('aberto')) {
+                    fecharFicha();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
